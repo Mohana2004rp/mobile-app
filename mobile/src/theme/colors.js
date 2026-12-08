@@ -1,0 +1,48 @@
+export const THEMES = {
+  emerald: {
+    id: 'emerald',
+    label: 'Emerald & Sky',
+    primary: '#10B981',
+    secondary: '#0EA5E9',
+    blobTop: 'rgba(16, 185, 129, 0.16)',
+    blobBottom: 'rgba(14, 165, 233, 0.16)',
+    heroStart: '#0D2927',
+    heroMid: '#0E1828',
+    heroEnd: '#111A2B',
+  },
+  violet: {
+    id: 'violet',
+    label: 'Violet & Cyan',
+    primary: '#8B5CF6',
+    secondary: '#06B6D4',
+    blobTop: 'rgba(139, 92, 246, 0.18)',
+    blobBottom: 'rgba(6, 182, 212, 0.16)',
+    heroStart: '#1C1635',
+    heroMid: '#111829',
+    heroEnd: '#101C2E',
+  },
+  sunset: {
+    id: 'sunset',
+    label: 'Amber & Rose',
+    primary: '#F59E0B',
+    secondary: '#EC4899',
+    blobTop: 'rgba(245, 158, 11, 0.16)',
+    blobBottom: 'rgba(236, 72, 153, 0.16)',
+    heroStart: '#291D11',
+    heroMid: '#151828',
+    heroEnd: '#231326',
+  },
+};
+
+export const BASE_COLORS = {
+  bg: '#0A0F1A',
+  card: '#111927',
+  input: '#0B111C',
+  border: 'rgba(255, 255, 255, 0.08)',
+  text: '#FFFFFF',
+  muted: '#8B9BB4',
+  amber: '#F59E0B',
+  purple: '#A78BFA',
+  pink: '#EC4899',
+  danger: '#F43F5E',
+};

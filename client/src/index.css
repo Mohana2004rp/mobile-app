@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-primary: #10b981;
+  --accent-secondary: #0ea5e9;
+  --blob-top: rgba(16, 185, 129, 0.16);
+  --blob-bottom: rgba(14, 165, 233, 0.16);
+  --hero-grad-start: rgba(16, 185, 129, 0.18);
+  --hero-grad-end: rgba(14, 165, 233, 0.08);
+}
+
+[data-theme='violet'] {
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #06b6d4;
+  --blob-top: rgba(139, 92, 246, 0.18);
+  --blob-bottom: rgba(6, 182, 212, 0.16);
+  --hero-grad-start: rgba(139, 92, 246, 0.22);
+  --hero-grad-end: rgba(6, 182, 212, 0.08);
+}
+
+[data-theme='sunset'] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #ec4899;
+  --blob-top: rgba(245, 158, 11, 0.17);
+  --blob-bottom: rgba(236, 72, 153, 0.16);
+  --hero-grad-start: rgba(245, 158, 11, 0.2);
+  --hero-grad-end: rgba(236, 72, 153, 0.08);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html,
+body {
+  overscroll-behavior-y: contain;
+  user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  font-family: 'Playpen Sans', 'Plus Jakarta Sans', sans-serif;
+  background-color: #070b14;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+body.font-clean {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Custom slim scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+/* No scrollbar utility for horizontal career track pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes blobFloatTop {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-10px, 12px) scale(1.05);
+  }
+}
+
+@keyframes blobFloatBottom {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(12px, -10px) scale(1.06);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 14s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 18s linear infinite;
+}
+
+.animate-blob-top {
+  animation: blobFloatTop 9s ease-in-out infinite;
+}
+
+.animate-blob-bottom {
+  animation: blobFloatBottom 11s ease-in-out infinite;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translateX(-120%);
+  animation: shimmerSlide 3.8s ease-in-out infinite;
+}

@@ -1,0 +1,23 @@
+{
+  "appId": "com.careerpath.roadmap",
+  "appName": "CareerPath",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1400,
+      "backgroundColor": "#0A0F1A",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0A0F1A"
+    },
+    "LocalNotifications": {
+      "iconColor": "#10B981"
+    }
+  }
+}

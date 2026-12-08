@@ -1,0 +1,12 @@
+node_modules/
+.env
+server/.env
+server/data/
+client/dist/
+mobile/dist/
+mobile/.expo/
+client/android/.gradle/
+client/android/app/build/
+client/android/build/
+analytics/__pycache__/
+*.log
