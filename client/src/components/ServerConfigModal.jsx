@@ -60,38 +60,38 @@ export default function ServerConfigModal({ open, onClose, onSaved }) {
             </div>
 
             <p className="mt-2 text-xs text-slate-400">
-              Switch between your local Node.js + SQLite backend (<code className="text-emerald-400">/api</code>) or a custom Render/Cloud API URL.
+              Switch between your live Render Cloud API (<code className="text-emerald-400">mobile-app-1-mw0u.onrender.com</code>) or local Node.js backend.
             </p>
 
             <input
               type="text"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="/api or http://localhost:5000/api"
+              placeholder="https://mobile-app-1-mw0u.onrender.com/api"
               className="mt-3 w-full rounded-2xl border border-white/10 bg-[#0A0F1A] px-3.5 py-2.5 text-xs text-white outline-none focus:border-sky-500"
             />
 
             <div className="mt-2.5 flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => setUrl('/api')}
+                onClick={() => setUrl('https://mobile-app-1-mw0u.onrender.com/api')}
                 className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-300"
+              >
+                Render Cloud (Default)
+              </button>
+              <button
+                type="button"
+                onClick={() => setUrl('/api')}
+                className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-300"
               >
                 Local Node (/api)
               </button>
               <button
                 type="button"
                 onClick={() => setUrl('http://localhost:5000/api')}
-                className="rounded-xl border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-[11px] text-sky-300"
-              >
-                localhost:5000/api
-              </button>
-              <button
-                type="button"
-                onClick={() => setUrl('https://mobile-app-q5kk.onrender.com/api')}
                 className="rounded-xl border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300"
               >
-                Render Cloud
+                localhost:5000/api
               </button>
             </div>
 
@@ -110,8 +110,9 @@ export default function ServerConfigModal({ open, onClose, onSaved }) {
               <button
                 type="button"
                 onClick={() => {
-                  setUrl('/api');
-                  testAndSave('/api');
+                  const def = 'https://mobile-app-1-mw0u.onrender.com/api';
+                  setUrl(def);
+                  testAndSave(def);
                 }}
                 className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300 hover:bg-white/10"
               >

@@ -4,9 +4,9 @@ import { Platform } from 'react-native';
 
 const SERVER_KEY = 'careerpath_expo_server_url';
 const TOKEN_KEY = 'careerpath_expo_token';
+export const RENDER_SERVER_URL = 'https://mobile-app-1-mw0u.onrender.com/api';
 
-export function getDefaultServerUrl() {
-  // Automatically resolves your PC's LAN IP when running in Expo Go on a physical phone
+export function getLocalServerUrl() {
   const hostUri =
     Constants.expoConfig?.hostUri ||
     Constants.manifest2?.extra?.expoGo?.debuggerHost ||
@@ -19,6 +19,10 @@ export function getDefaultServerUrl() {
     return 'http://10.0.2.2:5000/api';
   }
   return 'http://localhost:5000/api';
+}
+
+export function getDefaultServerUrl() {
+  return RENDER_SERVER_URL;
 }
 
 export async function getServerUrl() {

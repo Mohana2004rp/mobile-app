@@ -1,6 +1,4 @@
-const isCapacitorNative =
-  typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.();
-const DEFAULT_SERVER_URL = isCapacitorNative ? 'http://10.0.2.2:5000/api' : '/api';
+const DEFAULT_SERVER_URL = 'https://mobile-app-1-mw0u.onrender.com/api';
 const STORAGE_SERVER_KEY = 'careerpath_server_url';
 const STORAGE_TOKEN_KEY = 'careerpath_token';
 

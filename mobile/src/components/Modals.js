@@ -11,7 +11,14 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { apiRequest, getDefaultServerUrl, getServerUrl, setServerUrl } from '../api/client';
+import {
+  apiRequest,
+  getDefaultServerUrl,
+  getLocalServerUrl,
+  getServerUrl,
+  RENDER_SERVER_URL,
+  setServerUrl,
+} from '../api/client';
 import { useApp } from '../context/AppContext';
 import { THEMES } from '../theme/colors';
 import { scheduleDailyStudyReminder, triggerHaptic } from '../utils/mobileHelpers';
@@ -63,28 +70,28 @@ export function ServerConfigModal({ visible, onClose }) {
             </TouchableOpacity>
           </View>
           <Text style={styles.subText}>
-            Connect Expo Go to your PC Node.js + MongoDB Atlas server or a Render URL.
+            Connect Expo Go to your live Render Cloud backend or your local PC Node.js server.
           </Text>
           <TextInput
             value={url}
             onChangeText={setUrl}
-            placeholder="http://192.168.1.x:5000/api"
+            placeholder="https://mobile-app-1-mw0u.onrender.com/api"
             placeholderTextColor="#64748B"
             autoCapitalize="none"
             style={styles.input}
           />
           <View style={styles.chipRow}>
             <TouchableOpacity
-              onPress={() => setUrl(getDefaultServerUrl())}
+              onPress={() => setUrl(RENDER_SERVER_URL)}
               style={styles.chipGreen}
             >
-              <Text style={styles.chipGreenTxt}>Auto Expo Host</Text>
+              <Text style={styles.chipGreenTxt}>Render Cloud (Default)</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => setUrl('https://mobile-app-q5kk.onrender.com/api')}
+              onPress={() => setUrl(getLocalServerUrl())}
               style={styles.chipDark}
             >
-              <Text style={styles.chipDarkTxt}>Render Cloud</Text>
+              <Text style={styles.chipDarkTxt}>Local Expo Host</Text>
             </TouchableOpacity>
           </View>
           {status && (

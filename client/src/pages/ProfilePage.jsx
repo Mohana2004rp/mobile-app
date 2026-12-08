@@ -51,15 +51,6 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
     setEditing(true);
   };
 
-  const startEditing = () => {
-    setName(user?.name || '');
-    setDegree(user?.degree || '');
-    setCollege(user?.college || '');
-    setBio(user?.bio || '');
-    setMessage('');
-    setEditing(true);
-  };
-
   const handleSave = async (e) => {
     e.preventDefault();
     setSaving(true);
