@@ -1,6 +1,12 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import { User } from '../models/index.js';
+import {
+  User,
+  UserSkillRating,
+  UserRoadmapProgress,
+  QuizAttempt,
+  UserBadge,
+} from '../models/index.js';
 import { requireAuth, signToken } from '../middleware/auth.js';
 
 const router = Router();
@@ -121,6 +127,42 @@ router.put('/profile', requireAuth, async (req, res) => {
 
     await user.save();
     res.json({ user: sanitizeUser(user) });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+async function purgeUserAndData(userId) {
+  await Promise.all([
+    UserSkillRating.deleteMany({ user_id: userId }),
+    UserRoadmapProgress.deleteMany({ user_id: userId }),
+    QuizAttempt.deleteMany({ user_id: userId }),
+    UserBadge.deleteMany({ user_id: userId }),
+    User.findByIdAndDelete(userId),
+  ]);
+}
+
+router.delete('/account', requireAuth, async (req, res) => {
+  try {
+    await purgeUserAndData(req.user.userId);
+    res.json({ message: 'Your account and all associated data have been permanently deleted.' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.post('/delete-account', async (req, res) => {
+  try {
+    const { email, password } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required to confirm account deletion.' });
+    }
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (!user || !bcrypt.compareSync(password, user.password_hash)) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+    await purgeUserAndData(user._id);
+    res.json({ message: 'Your CareerPath account and all personal/progress data have been permanently deleted.' });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

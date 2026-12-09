@@ -93,6 +93,75 @@ app.get('/privacy', (_req, res) => {
 </html>`);
 });
 
+app.get('/delete-account', (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareerPath — Delete Account</title>
+  <style>
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0A0F1A; color:#CBD5E1; line-height:1.6; padding:20px; }
+    main { max-width:520px; margin:24px auto; background:#111927; border:1px solid rgba(255,255,255,0.08); border-radius:22px; padding:26px; }
+    h1 { color:#FFFFFF; margin:0 0 8px; font-size:22px; }
+    label { display:block; font-size:13px; color:#E2E8F0; margin:14px 0 6px; }
+    input { width:100%; box-sizing:border-box; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:#0B111C; color:#fff; font-size:14px; }
+    button { margin-top:18px; width:100%; padding:13px; border:none; border-radius:14px; background:linear-gradient(90deg,#F43F5E,#E11D48); color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
+    .msg { margin-top:14px; padding:12px; border-radius:12px; font-size:13px; display:none; }
+    .ok { display:block; background:rgba(16,185,129,0.15); color:#6EE7B7; }
+    .err { display:block; background:rgba(244,63,94,0.15); color:#FDA4AF; }
+  </style>
+</head>
+<body>
+  <main>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <img src="/logo.png" alt="CareerPath" style="width:46px;height:46px;border-radius:12px" />
+      <div>
+        <div style="font-size:17px;font-weight:700;color:#fff">CareerPath</div>
+        <div style="font-size:10px;letter-spacing:2px;color:#38BDF8;font-weight:700">ACCOUNT DELETION</div>
+      </div>
+    </div>
+    <h1>Delete Your CareerPath Account</h1>
+    <p style="font-size:13px;color:#94A3B8">Submitting this form permanently deletes your account, profile details, skill ratings, roadmap progress, quiz attempts, and badges from our MongoDB Atlas database. You can also delete your account inside the app under <strong>Profile → Delete Account</strong>.</p>
+    <form id="delForm">
+      <label>Account Email Address</label>
+      <input type="email" id="email" required placeholder="you@example.com" />
+      <label>Account Password</label>
+      <input type="password" id="password" required placeholder="Enter your password" />
+      <button type="submit">Permanently Delete Account</button>
+    </form>
+    <div id="status" class="msg"></div>
+  </main>
+  <script>
+    document.getElementById('delForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('status');
+      status.className = 'msg';
+      try {
+        const res = await fetch('/api/auth/delete-account', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Deletion failed');
+        status.textContent = data.message;
+        status.className = 'msg ok';
+        e.target.reset();
+      } catch (err) {
+        status.textContent = err.message;
+        status.className = 'msg err';
+      }
+    });
+  </script>
+</body>
+</html>`);
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/careers', careersRoutes);
 app.use('/api/skills', skillsRoutes);

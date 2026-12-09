@@ -72,6 +72,24 @@ export default function ProfileScreen({ onOpenServer, onOpenSettings }) {
     ]);
   };
 
+  const handleDeleteAccount = () => {
+    Alert.alert(
+      'Delete Account',
+      'Permanently delete your CareerPath account and all saved progress? This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete Account',
+          style: 'destructive',
+          onPress: async () => {
+            await apiRequest('/auth/account', { method: 'DELETE' });
+            await logout();
+          },
+        },
+      ]
+    );
+  };
+
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
@@ -213,6 +231,16 @@ export default function ProfileScreen({ onOpenServer, onOpenSettings }) {
       >
         <Ionicons name="log-out-outline" size={18} color="#FDA4AF" />
         <Text style={{ color: '#FDA4AF', fontSize: 13, fontWeight: '700', marginLeft: 8 }}>Sign Out</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        onPress={handleDeleteAccount}
+        style={[styles.actionRow, { justifyContent: 'center', borderColor: 'rgba(244,63,94,0.2)', backgroundColor: 'transparent' }]}
+      >
+        <Ionicons name="trash-outline" size={16} color="#FB7185" />
+        <Text style={{ color: '#FB7185', fontSize: 12, fontWeight: '600', marginLeft: 8 }}>
+          Delete Account Permanently
+        </Text>
       </TouchableOpacity>
     </ScrollView>
   );

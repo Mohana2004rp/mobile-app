@@ -32,6 +32,12 @@
     },
     "plugins": [
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e70f0f6c-d755-4017-8714-57925c286be9"
+      }
+    },
+    "owner": "mohana2004"
   }
 }

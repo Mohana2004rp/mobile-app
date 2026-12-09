@@ -71,6 +71,12 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
     setMessage('All progress reset to 0% baseline.');
   };
 
+  const handleDeleteAccount = async () => {
+    if (!confirm('Permanently delete your CareerPath account and all saved data? This cannot be undone.')) return;
+    await apiRequest('/auth/account', { method: 'DELETE' });
+    logout();
+  };
+
   const handleShare = async () => {
     hapticImpact('light');
     const res = await shareProgress({
@@ -352,6 +358,14 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
           className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-500/30 bg-rose-500/10 py-3 text-xs font-semibold text-rose-300"
         >
           <LogOut className="h-4 w-4" /> Sign Out
+        </button>
+
+        <button
+          type="button"
+          onClick={handleDeleteAccount}
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-500/20 bg-transparent py-2.5 text-[11.5px] font-medium text-rose-400/90 hover:bg-rose-500/10"
+        >
+          Delete Account Permanently
         </button>
       </div>
     </div>
