@@ -58,8 +58,8 @@ router.post('/register', async (req, res) => {
       name: name.trim(),
       email: cleanEmail,
       password_hash: hash,
-      degree: (degree || 'MCA').trim(),
-      college: (college || 'RVS College of Arts and Science').trim(),
+      degree: (degree || 'Computer Science').trim(),
+      college: (college || 'Tech University').trim(),
       active_track_id: chosenTrack,
       enrolled_tracks: enrolled,
     });

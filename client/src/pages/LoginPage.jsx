@@ -25,11 +25,11 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
   const { currentTheme } = useTheme();
 
   const [mode, setMode] = useState('login'); // 'login' | 'register' | 'forgot'
-  const [email, setEmail] = useState('student@college.edu');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const [degree, setDegree] = useState('MCA');
-  const [college, setCollege] = useState('RVS College of Arts and Science');
+  const [degree, setDegree] = useState('');
+  const [college, setCollege] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [forgotVerified, setForgotVerified] = useState(false);
 
@@ -176,7 +176,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Eswaran L"
+                      placeholder="Alex Morgan"
                       className="w-full bg-transparent text-[13px] text-white placeholder-slate-500 outline-none"
                     />
                   </div>
@@ -191,7 +191,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
                         type="text"
                         value={degree}
                         onChange={(e) => setDegree(e.target.value)}
-                        placeholder="MCA"
+                        placeholder="B.Tech / MCA"
                         className="w-full bg-transparent text-xs text-white placeholder-slate-500 outline-none"
                       />
                     </div>
@@ -204,7 +204,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
                         type="text"
                         value={college}
                         onChange={(e) => setCollege(e.target.value)}
-                        placeholder="RVS College"
+                        placeholder="Tech University"
                         className="w-full bg-transparent text-xs text-white placeholder-slate-500 outline-none"
                       />
                     </div>
@@ -226,7 +226,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="student@college.edu"
+                placeholder="alex@university.edu"
                 className="w-full bg-transparent text-[13.5px] text-white placeholder-slate-500 outline-none"
               />
             </div>
@@ -395,7 +395,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
             className="mt-1 inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] text-slate-400 transition hover:bg-white/[0.08] hover:text-emerald-300"
           >
             <Sparkles className="h-3 w-3 text-emerald-400" />
-            <span>Demo: Eswaran L (student@college.edu / password123)</span>
+            <span>Quick Fill Demo Student Account</span>
           </button>
         </div>
       </div>

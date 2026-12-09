@@ -29,7 +29,7 @@ export default function ProfileScreen({ onOpenServer, onOpenSettings }) {
     }
   };
 
-  const initials = (user?.name || 'EL')
+  const initials = (user?.name || 'AM')
     .split(' ')
     .map((p) => p[0])
     .join('')
@@ -90,7 +90,7 @@ export default function ProfileScreen({ onOpenServer, onOpenSettings }) {
               <Text style={styles.userName}>{user?.name}</Text>
               <Text style={styles.userEmail}>{user?.email}</Text>
               <Text style={styles.userCollege} numberOfLines={2}>
-                {user?.degree || 'MCA'} • {user?.college || 'RVS College of Arts and Science'}
+                {user?.degree || 'Computer Science'} • {user?.college || 'Tech University'}
               </Text>
               <Text style={[styles.userMeta, { color: theme.primary }]}>
                 ⚡ {user?.xp || 0} XP • {dashboard?.enrolledTracks?.length || 3} Tracks
@@ -126,19 +126,19 @@ export default function ProfileScreen({ onOpenServer, onOpenSettings }) {
       {editing && (
         <View style={[styles.card, { borderColor: 'rgba(16,185,129,0.3)' }]}>
           <Text style={styles.label}>Full Name</Text>
-          <TextInput value={name} onChangeText={setName} style={styles.input} placeholderTextColor="#64748B" />
+          <TextInput value={name} onChangeText={setName} style={styles.input} placeholder="Alex Morgan" placeholderTextColor="#64748B" />
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>Degree</Text>
-              <TextInput value={degree} onChangeText={setDegree} style={styles.input} placeholderTextColor="#64748B" />
+              <TextInput value={degree} onChangeText={setDegree} style={styles.input} placeholder="B.Tech / MCA" placeholderTextColor="#64748B" />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>College</Text>
-              <TextInput value={college} onChangeText={setCollege} style={styles.input} placeholderTextColor="#64748B" />
+              <TextInput value={college} onChangeText={setCollege} style={styles.input} placeholder="Tech University" placeholderTextColor="#64748B" />
             </View>
           </View>
           <Text style={styles.label}>Career Bio</Text>
-          <TextInput value={bio} onChangeText={setBio} multiline style={[styles.input, { minHeight: 56 }]} />
+          <TextInput value={bio} onChangeText={setBio} multiline placeholder="Share your career focus..." placeholderTextColor="#64748B" style={[styles.input, { minHeight: 56 }]} />
 
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
             <TouchableOpacity onPress={() => setEditing(false)} style={styles.cancelEditBtn}>

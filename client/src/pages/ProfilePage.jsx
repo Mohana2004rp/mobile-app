@@ -123,7 +123,7 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
                 background: `linear-gradient(135deg, ${currentTheme.primary}, ${currentTheme.secondary})`,
               }}
             >
-              {(user?.name || 'EL')
+              {(user?.name || 'AM')
                 .split(' ')
                 .map((p) => p[0])
                 .join('')
@@ -134,7 +134,7 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
               <div className="truncate text-base font-bold text-white">{user?.name}</div>
               <div className="truncate text-xs text-slate-400">{user?.email}</div>
               <div className="mt-0.5 truncate text-[11px] text-slate-300">
-                {user?.degree || 'MCA'} • {user?.college || 'RVS College of Arts and Science'}
+                {user?.degree || 'Computer Science'} • {user?.college || 'Tech University'}
               </div>
               <div className="mt-1 font-mono text-[10.5px] text-emerald-400">
                 ⚡ {user?.xp || 0} XP • {dashboard?.enrolledTracks?.length || 3} Tracks
@@ -196,7 +196,8 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-transparent text-xs text-white outline-none"
+                  placeholder="Alex Morgan"
+                  className="w-full bg-transparent text-xs text-white placeholder-slate-500 outline-none"
                 />
               </div>
             </div>
@@ -210,7 +211,8 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
                     type="text"
                     value={degree}
                     onChange={(e) => setDegree(e.target.value)}
-                    className="w-full bg-transparent text-xs text-white outline-none"
+                    placeholder="B.Tech / MCA"
+                    className="w-full bg-transparent text-xs text-white placeholder-slate-500 outline-none"
                   />
                 </div>
               </div>
@@ -222,7 +224,8 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
                     type="text"
                     value={college}
                     onChange={(e) => setCollege(e.target.value)}
-                    className="w-full bg-transparent text-xs text-white outline-none"
+                    placeholder="Tech University"
+                    className="w-full bg-transparent text-xs text-white placeholder-slate-500 outline-none"
                   />
                 </div>
               </div>
@@ -234,7 +237,8 @@ export default function ProfilePage({ dashboard, onRefreshDashboard, onOpenServe
                 rows={2}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-[#0B111C] p-3 text-xs text-white outline-none"
+                placeholder="Share your career focus..."
+                className="w-full rounded-2xl border border-white/10 bg-[#0B111C] p-3 text-xs text-white placeholder-slate-500 outline-none"
               />
             </div>
 

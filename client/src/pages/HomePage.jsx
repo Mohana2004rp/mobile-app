@@ -124,10 +124,10 @@ export default function HomePage({
           </motion.button>
           <div className="min-w-0">
             <h1 className="truncate text-[18px] font-bold leading-tight text-white">
-              Hi, {user?.name || 'Eswaran L'}
+              Hi, {user?.name || 'Alex Morgan'}
             </h1>
             <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#8B9BB4]">
-              {user?.degree || 'MCA'} • {user?.college || 'RVS College of Arts and Science'}
+              {user?.degree || 'Computer Science'} • {user?.college || 'Tech University'}
             </p>
           </div>
         </div>

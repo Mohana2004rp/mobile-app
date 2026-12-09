@@ -22,11 +22,11 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
   const insets = useSafeAreaInsets();
 
   const [mode, setMode] = useState('login'); // 'login' | 'register' | 'forgot'
-  const [email, setEmail] = useState('student@college.edu');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const [degree, setDegree] = useState('MCA');
-  const [college, setCollege] = useState('RVS College of Arts and Science');
+  const [degree, setDegree] = useState('');
+  const [college, setCollege] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [forgotVerified, setForgotVerified] = useState(false);
 
@@ -153,7 +153,7 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
                 <TextInput
                   value={name}
                   onChangeText={setName}
-                  placeholder="Eswaran L"
+                  placeholder="Alex Morgan"
                   placeholderTextColor="#64748B"
                   style={styles.input}
                 />
@@ -167,7 +167,7 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
                     <TextInput
                       value={degree}
                       onChangeText={setDegree}
-                      placeholder="MCA"
+                      placeholder="B.Tech / MCA"
                       placeholderTextColor="#64748B"
                       style={styles.input}
                     />
@@ -180,7 +180,7 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
                     <TextInput
                       value={college}
                       onChangeText={setCollege}
-                      placeholder="RVS College"
+                      placeholder="Tech University"
                       placeholderTextColor="#64748B"
                       style={styles.input}
                     />
@@ -196,7 +196,7 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
             <TextInput
               value={email}
               onChangeText={setEmail}
-              placeholder="student@college.edu"
+              placeholder="alex@university.edu"
               placeholderTextColor="#64748B"
               keyboardType="email-address"
               autoCapitalize="none"
@@ -312,6 +312,19 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
               </Text>
             </TouchableOpacity>
           </View>
+
+          <TouchableOpacity
+            onPress={() => {
+              setMode('login');
+              setEmail('student@college.edu');
+              setPassword('password123');
+              setInfo('Demo account filled.');
+            }}
+            style={styles.demoChip}
+          >
+            <Ionicons name="sparkles" size={12} color="#34D399" />
+            <Text style={{ color: '#94A3B8', fontSize: 11 }}>Quick Fill Demo Student Account</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
 
@@ -403,6 +416,18 @@ const styles = StyleSheet.create({
   footer: { marginTop: 20, alignItems: 'center' },
   serverRow: { flexDirection: 'row', alignItems: 'center', gap: 6, maxWidth: '95%' },
   serverTxt: { color: '#5B9BD5', fontSize: 11 },
+  demoChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 12,
+    borderRadius: 99,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+    backgroundColor: 'rgba(255,255,255,0.04)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
   gearBtn: {
     position: 'absolute',
     right: 20,

@@ -97,10 +97,10 @@ export default function HomeScreen({
           </TouchableOpacity>
           <View style={{ flex: 1 }}>
             <Text style={styles.greeting} numberOfLines={1}>
-              Hi, {user?.name || 'Eswaran L'}
+              Hi, {user?.name || 'Alex Morgan'}
             </Text>
             <Text style={styles.subGreeting} numberOfLines={2}>
-              {user?.degree || 'MCA'} • {user?.college || 'RVS College of Arts and Science'}
+              {user?.degree || 'Computer Science'} • {user?.college || 'Tech University'}
             </Text>
           </View>
         </View>

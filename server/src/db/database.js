@@ -72,12 +72,12 @@ export async function initDatabase() {
   if (!demoUser) {
     const hash = bcrypt.hashSync('password123', 10);
     demoUser = await User.create({
-      name: 'Eswaran L',
+      name: 'Alex Morgan',
       email: 'student@college.edu',
       password_hash: hash,
-      degree: 'MCA',
-      college: 'RVS College of Arts and Science',
-      bio: 'MCA student crafting a personalized software & full-stack career roadmap.',
+      degree: 'Computer Science',
+      college: 'Tech University',
+      bio: 'Building skills for a personalized software & full-stack career roadmap.',
       streak_days: 5,
       xp: 120,
       active_track_id: 'software-developer',
