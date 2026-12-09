@@ -16,6 +16,9 @@
     "expo:android": "npm run --prefix mobile android",
     "expo:ios": "npm run --prefix mobile ios",
     "expo:web": "npm run --prefix mobile web",
-    "expo:export": "npx --prefix mobile expo export --platform android"
+    "expo:export": "npx --prefix mobile expo export --platform android",
+    "expo:apk": "npm run --prefix mobile build:apk",
+    "expo:aab": "npm run --prefix mobile build:aab",
+    "mobile:aab": "npm run build --prefix client && npm run --prefix client cap:sync && npm run --prefix client cap:aab"
   }
 }

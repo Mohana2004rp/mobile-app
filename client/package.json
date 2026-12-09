@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "cap:sync": "npx cap sync android",
     "cap:open": "npx cap open android",
-    "cap:apk": "cd android && gradlew.bat assembleDebug"
+    "cap:apk": "cd android && gradlew.bat assembleDebug",
+    "cap:aab": "cd android && gradlew.bat bundleRelease"
   },
   "dependencies": {
     "@capacitor/app": "^6.0.2",
