@@ -99,7 +99,7 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
                 setMode('login');
                 setForgotVerified(false);
               } else {
-                setEmail('student@college.edu');
+                setEmail('mohana2004rp@gmail.com');
                 setPassword('password123');
                 setInfo('Demo student credentials loaded.');
               }
@@ -316,7 +316,7 @@ export default function LoginScreen({ onOpenServer, onOpenSettings }) {
           <TouchableOpacity
             onPress={() => {
               setMode('login');
-              setEmail('student@college.edu');
+              setEmail('mohana2004rp@gmail.com');
               setPassword('password123');
               setInfo('Demo account filled.');
             }}

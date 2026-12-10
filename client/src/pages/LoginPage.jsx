@@ -95,7 +95,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
                 setMode('login');
                 setForgotVerified(false);
               } else {
-                setEmail('student@college.edu');
+                setEmail('mohana2004rp@gmail.com');
                 setPassword('password123');
                 setInfo('Demo student credentials loaded.');
               }
@@ -389,7 +389,7 @@ export default function LoginPage({ onOpenServer, onOpenSettings }) {
             type="button"
             onClick={() => {
               setMode('login');
-              setEmail('student@college.edu');
+              setEmail('mohana2004rp@gmail.com');
               setPassword('password123');
             }}
             className="mt-1 inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] text-slate-400 transition hover:bg-white/[0.08] hover:text-emerald-300"

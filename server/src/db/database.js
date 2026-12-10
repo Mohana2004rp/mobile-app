@@ -68,21 +68,28 @@ export async function initDatabase() {
     bulkUpsert(Badge, BADGES),
   ]);
 
-  let demoUser = await User.findOne({ email: 'student@college.edu' });
+  let demoUser = await User.findOne({ email: 'mohana2004rp@gmail.com' });
   if (!demoUser) {
-    const hash = bcrypt.hashSync('password123', 10);
-    demoUser = await User.create({
-      name: 'Alex Morgan',
-      email: 'student@college.edu',
-      password_hash: hash,
-      degree: 'Computer Science',
-      college: 'Tech University',
-      bio: 'Building skills for a personalized software & full-stack career roadmap.',
-      streak_days: 5,
-      xp: 120,
-      active_track_id: 'software-developer',
-      enrolled_tracks: ['cyber-security-analyst', 'data-analyst', 'software-developer'],
-    });
+    const legacy = await User.findOne({ email: 'student@college.edu' });
+    if (legacy) {
+      legacy.email = 'mohana2004rp@gmail.com';
+      await legacy.save();
+      demoUser = legacy;
+    } else {
+      const hash = bcrypt.hashSync('password123', 10);
+      demoUser = await User.create({
+        name: 'Alex Morgan',
+        email: 'mohana2004rp@gmail.com',
+        password_hash: hash,
+        degree: 'Computer Science',
+        college: 'Tech University',
+        bio: 'Building skills for a personalized software & full-stack career roadmap.',
+        streak_days: 5,
+        xp: 120,
+        active_track_id: 'software-developer',
+        enrolled_tracks: ['cyber-security-analyst', 'data-analyst', 'software-developer'],
+      });
+    }
   } else if (!demoUser.enrolled_tracks?.length) {
     demoUser.enrolled_tracks = ['cyber-security-analyst', 'data-analyst', 'software-developer'];
     await demoUser.save();
