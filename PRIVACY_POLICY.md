@@ -3,7 +3,7 @@
 **Effective Date:** December 8, 2026  
 **App Name:** CareerPath (`com.careerpath.roadmap`)  
 **Developer:** CareerPath Development Team  
-**Contact:** student@college.edu  
+**Contact:** mohana2004rp@gmail.com  
 
 ---
 
@@ -43,7 +43,7 @@ You have full control over your data inside the app:
 - **View & Edit:** Update your name, degree, college, and bio at any time from the **Profile** tab.
 - **Export:** Download your career readiness data in JSON format from the **Profile** tab.
 - **Reset Progress:** Clear all skill ratings, roadmap completions, quiz scores, and badges from **Profile → Reset All Progress to 0%**.
-- **Account Deletion:** To request permanent deletion of your account and associated database records, contact us at **student@college.edu**.
+- **Account Deletion:** You can permanently delete your account inside the app (**Profile → Delete Account Permanently**), via our web deletion page at `https://mobile-app-1-mw0u.onrender.com/delete-account`, or by contacting us at **mohana2004rp@gmail.com**.
 
 ## 7. Children's Privacy
 CareerPath is intended for college students and adult learners (13 years and older). We do not knowingly collect personal information from children under 13.

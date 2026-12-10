@@ -16,7 +16,7 @@ const SECTIONS = [
   },
   {
     title: '4. Your Data Controls',
-    body: 'You can edit your profile, export a JSON readiness report, or reset all progress to 0% anytime in the Profile tab. To request full account deletion, contact student@college.edu.',
+    body: 'You can edit your profile, export a JSON readiness report, reset all progress to 0%, or delete your account anytime in the Profile tab (or at /delete-account). Contact: mohana2004rp@gmail.com.',
   },
 ];
 

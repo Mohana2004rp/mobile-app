@@ -435,7 +435,7 @@ const PRIVACY_SECTIONS = [
   ],
   [
     '4. Your Data Controls',
-    'You can edit your profile or reset all progress to 0% anytime in the Profile tab. To request full account deletion, contact student@college.edu.',
+    'You can edit your profile, reset all progress to 0%, or delete your account anytime in the Profile tab. Contact: mohana2004rp@gmail.com.',
   ],
 ];
 
